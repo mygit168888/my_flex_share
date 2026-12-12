@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 防護 1：禁止 Google 等搜尋引擎收錄此頁面 -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- 防護 2：不向外部傳送來源網址資訊 -->
+  <meta name="referrer" content="no-referrer">
+  <!-- 防護 3：內容安全政策 (CSP)，僅允許載入與連線至 LINE 官方網域 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.line-scdn.net https://*.line-scdn.net; connect-src 'self' https://*.line.me https://*.line-scdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LINE 卡片分享器</title>
   <!-- 引入 LINE 官方 LIFF SDK -->
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
@@ -73,28 +81,184 @@
       
     
     {
-      "type": "bubble",
-      "body": {
+  "type": "bubble",
+  "size": "mega",
+  "styles": {
+    "header": {
+      "backgroundColor": "#1A163B"
+    },
+    "body": {
+      "backgroundColor": "#0F1123"
+    },
+    "footer": {
+      "backgroundColor": "#161432"
+    }
+  },
+  "header": {
+    "type": "box",
+    "layout": "vertical",
+    "paddingAll": "20px",
+    "spacing": "md",
+    "contents": [
+      {
         "type": "box",
-        "layout": "vertical",
+        "layout": "horizontal",
+        "alignItems": "center",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "backgroundColor": "#3B82F622",
+            "borderWidth": "1px",
+            "borderColor": "#3B82F6",
+            "cornerRadius": "12px",
+            "paddingStart": "8px",
+            "paddingEnd": "8px",
+            "paddingTop": "3px",
+            "paddingBottom": "3px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "⚡ MISSION ACCOMPLISHED",
+                "color": "#60A5FA",
+                "size": "xxs",
+                "weight": "bold",
+                "align": "center"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "「我嘗試成功客製化訊息！」",
+        "weight": "bold",
+        "size": "xl",
+        "color": "#FFFFFF",
+        "wrap": true
+      },
+      {
+        "type": "box",
+        "layout": "horizontal",
+        "spacing": "sm",
         "contents": [
           {
             "type": "text",
-            "text": "Brown Cafe 測試卡片",
-            "weight": "bold",
-            "size": "lg"
-          },
-          {
-            "type": "text",
-            "text": "這是透過個人 LINE 帳號直接分享出去的互動卡片！",
-            "wrap": true,
-            "margin": "md",
-            "size": "sm",
-            "color": "#666666"
+            "text": "✦ 突破框架 ✦ 零圖排版 ✦ 創意滿載",
+            "color": "#94A3B8",
+            "size": "xs",
+            "weight": "bold"
           }
         ]
       }
-    };
+    ]
+  },
+  "body": {
+    "type": "box",
+    "layout": "vertical",
+    "paddingAll": "20px",
+    "spacing": "xl",
+    "contents": [
+      {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "md",
+        "contents": [
+          {
+            "type": "text",
+            "text": "💬 模擬對話現場",
+            "weight": "bold",
+            "size": "sm",
+            "color": "#38BDF8"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "justifyContent": "flex-start",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#1E293B",
+                "cornerRadius": "12px",
+                "paddingAll": "10px",
+                "maxWidth": "85%",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "🧑 我：",
+                    "size": "xxs",
+                    "color": "#94A3B8",
+                    "weight": "bold"
+                  },
+                  {
+                    "type": "text",
+                    "text": "「我要試試看能不能客製化出超狂的 Flex 訊息，而且不准用任何圖片！」",
+                    "size": "xs",
+                    "color": "#F8FAFC",
+                    "wrap": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "justifyContent": "flex-end",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#065F46",
+                "borderWidth": "1px",
+                "borderColor": "#10B981",
+                "cornerRadius": "12px",
+                "paddingAll": "10px",
+                "maxWidth": "85%",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "🤖 Flex 系統：",
+                    "size": "xxs",
+                    "color": "#A7F3D0",
+                    "weight": "bold"
+                  },
+                  {
+                    "type": "text",
+                    "text": "「叮咚！檢測到客製化封包！無圖排版美感、巢狀結構、層次美學全數解鎖！🚀」",
+                    "size": "xs",
+                    "color": "#ECFDF5",
+                    "wrap": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "type": "box",
+    "layout": "vertical",
+    "spacing": "sm",
+    "paddingAll": "16px",
+    "contents": [
+      {
+        "type": "button",
+        "action": {
+          "type": "message",
+          "label": "🎉 給我的神操作點個讚！",
+          "text": "太厲害了！這客製化訊息真的很有創意，完全沒有圖片也很生動！👏"
+        },
+        "style": "primary",
+        "color": "#EC4899",
+        "height": "sm"
+      }
+    ]
+  }
+};
 
 
 
