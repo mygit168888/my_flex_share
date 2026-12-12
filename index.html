@@ -69,7 +69,7 @@
     // =========================================================
     // 【設定區 2】貼上手機推播通知會顯示的預覽文字
     // =========================================================
-    const ALT_TEXT = '你收到一則來自Andy的客製化訊息！';
+    const ALT_TEXT = '安迪耶耶耶！';
 
     // =========================================================
     // 【設定區 3】貼上從 Flex Message Simulator 複製出來的 JSON
@@ -85,94 +85,47 @@
   "size": "mega",
   "styles": {
     "header": {
-      "backgroundColor": "#0B0D14"
+      "backgroundColor": "#FBE293"
     },
     "body": {
-      "backgroundColor": "#0B0D14"
+      "backgroundColor": "#FBE293"
+    },
+    "footer": {
+      "backgroundColor": "#FBE293"
     }
   },
   "header": {
     "type": "box",
     "layout": "vertical",
-    "paddingAll": "0px",
+    "paddingTop": "20px",
+    "paddingBottom": "8px",
+    "paddingStart": "20px",
+    "paddingEnd": "20px",
     "contents": [
       {
         "type": "box",
         "layout": "horizontal",
-        "height": "6px",
         "contents": [
           {
             "type": "box",
             "layout": "vertical",
-            "flex": 1,
-            "backgroundColor": "#8B5CF6",
-            "contents": []
-          },
-          {
-            "type": "box",
-            "layout": "vertical",
-            "flex": 1,
-            "backgroundColor": "#EC4899",
-            "contents": []
-          },
-          {
-            "type": "box",
-            "layout": "vertical",
-            "flex": 1,
-            "backgroundColor": "#F97316",
-            "contents": []
-          },
-          {
-            "type": "box",
-            "layout": "vertical",
-            "flex": 1,
-            "backgroundColor": "#FACC15",
-            "contents": []
-          },
-          {
-            "type": "box",
-            "layout": "vertical",
-            "flex": 1,
-            "backgroundColor": "#10B981",
-            "contents": []
-          },
-          {
-            "type": "box",
-            "layout": "vertical",
-            "flex": 1,
-            "backgroundColor": "#06B6D4",
-            "contents": []
-          }
-        ]
-      },
-      {
-        "type": "box",
-        "layout": "horizontal",
-        "paddingTop": "22px",
-        "paddingStart": "22px",
-        "paddingEnd": "22px",
-        "contents": [
-          {
-            "type": "box",
-            "layout": "vertical",
-            "backgroundColor": "#161B28",
-            "borderWidth": "1px",
-            "borderColor": "#06B6D4",
+            "backgroundColor": "#FCFDFD",
+            "borderWidth": "2px",
+            "borderColor": "#734A26",
             "cornerRadius": "20px",
             "paddingStart": "10px",
             "paddingEnd": "10px",
-            "paddingTop": "4px",
-            "paddingBottom": "4px",
+            "paddingTop": "3px",
+            "paddingBottom": "3px",
             "contents": [
               {
                 "type": "text",
-                "text": "✦  NEW RELEASE",
+                "text": "🍳 呼…終於做出來了",
                 "size": "xxs",
                 "weight": "bold",
-                "color": "#22D3EE"
+                "color": "#734A26"
               }
-            ],
-            "width": "125px"
+            ]
           }
         ]
       }
@@ -181,112 +134,73 @@
   "body": {
     "type": "box",
     "layout": "vertical",
-    "paddingTop": "16px",
-    "paddingBottom": "24px",
-    "paddingStart": "22px",
-    "paddingEnd": "22px",
-    "spacing": "lg",
+    "paddingTop": "8px",
+    "paddingBottom": "12px",
+    "paddingStart": "20px",
+    "paddingEnd": "20px",
     "contents": [
       {
         "type": "box",
         "layout": "vertical",
-        "spacing": "sm",
-        "contents": [
-          {
-            "type": "text",
-            "weight": "bold",
-            "size": "xxl",
-            "wrap": true,
-            "contents": [
-              {
-                "type": "span",
-                "text": "Andy的客製化訊息",
-                "color": "#FFFFFF",
-                "size": "xxl"
-              },
-              {
-                "type": "span",
-                "text": " \n      正 式 啟 用 ",
-                "color": "#F472B6",
-                "size": "xxl"
-              }
-            ]
-          },
-          {
-            "type": "text",
-            "text": "跳脫制式對話框限制，創造專屬的訊息。",
-            "size": "xs",
-            "color": "#94A3B8",
-            "wrap": true
-          }
-        ]
-      },
-      {
-        "type": "box",
-        "layout": "vertical",
-        "backgroundColor": "#131722",
-        "borderWidth": "1px",
-        "borderColor": "#272E42",
-        "cornerRadius": "18px",
-        "paddingAll": "16px",
+        "backgroundColor": "#FCFDFD",
+        "borderWidth": "3px",
+        "borderColor": "#734A26",
+        "cornerRadius": "28px",
+        "paddingAll": "20px",
         "spacing": "md",
         "contents": [
           {
             "type": "box",
-            "layout": "horizontal",
-            "spacing": "sm",
+            "layout": "vertical",
+            "backgroundColor": "#F5D56B",
+            "borderWidth": "2px",
+            "borderColor": "#734A26",
+            "cornerRadius": "22px",
+            "paddingTop": "14px",
+            "paddingBottom": "16px",
+            "paddingStart": "14px",
+            "paddingEnd": "14px",
+            "alignItems": "center",
             "contents": [
               {
-                "type": "box",
-                "layout": "vertical",
-                "flex": 1,
-                "backgroundColor": "#1A1F2E",
-                "borderWidth": "1px",
-                "borderColor": "#8B5CF6",
-                "cornerRadius": "12px",
-                "paddingAll": "12px",
-                "spacing": "xs",
-                "contents": [
-                  {
-                    "type": "text",
-                    "text": "自訂版型",
-                    "size": "sm",
-                    "weight": "bold",
-                    "color": "#C084FC"
-                  },
-                  {
-                    "type": "text",
-                    "text": "自由配置區塊與色彩",
-                    "size": "xxs",
-                    "color": "#94A3B8",
-                    "wrap": true
-                  }
-                ]
+                "type": "text",
+                "text": "183",
+                "size": "5xl",
+                "weight": "bold",
+                "color": "#000000",
+                "align": "center"
+              },
+              {
+                "type": "text",
+                "text": "的安迪好棒",
+                "size": "xl",
+                "weight": "bold",
+                "color": "#734A26",
+                "align": "center",
+                "margin": "xs"
               },
               {
                 "type": "box",
-                "layout": "vertical",
-                "flex": 1,
-                "backgroundColor": "#1A1F2E",
-                "borderWidth": "1px",
-                "borderColor": "#10B981",
-                "cornerRadius": "12px",
-                "paddingAll": "12px",
+                "layout": "horizontal",
+                "margin": "sm",
                 "spacing": "xs",
+                "alignItems": "center",
                 "contents": [
                   {
-                    "type": "text",
-                    "text": "彈性文字",
-                    "size": "sm",
-                    "weight": "bold",
-                    "color": "#34D399"
+                    "type": "box",
+                    "layout": "vertical",
+                    "width": "14px",
+                    "height": "6px",
+                    "backgroundColor": "#F4A259",
+                    "cornerRadius": "4px",
+                    "contents": []
                   },
                   {
                     "type": "text",
-                    "text": "可調整內容文字",
+                    "text": "快誇我一下嘛…好累喔",
                     "size": "xxs",
-                    "color": "#94A3B8",
-                    "wrap": true
+                    "weight": "bold",
+                    "color": "#734A26"
                   }
                 ]
               }
@@ -294,28 +208,88 @@
           },
           {
             "type": "box",
+            "layout": "vertical",
+            "spacing": "xs",
+            "paddingStart": "4px",
+            "paddingEnd": "4px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "明明想繼續躺平的 ˘ω˘",
+                "size": "xs",
+                "weight": "bold",
+                "color": "#734A26",
+                "align": "center"
+              },
+              {
+                "type": "text",
+                "text": "但還是認真把客製化訊息做出來了…是不是該給點稱讚？",
+                "size": "xxs",
+                "color": "#8E6846",
+                "wrap": true,
+                "align": "center"
+              }
+            ]
+          },
+          {
+            "type": "box",
             "layout": "horizontal",
-            "alignItems": "center",
-            "spacing": "sm",
+            "justifyContent": "flex-end",
             "contents": [
               {
                 "type": "box",
                 "layout": "vertical",
-                "width": "6px",
+                "width": "48px",
                 "height": "6px",
-                "cornerRadius": "3px",
-                "backgroundColor": "#FACC15",
+                "backgroundColor": "#E3E8EC",
+                "cornerRadius": "4px",
                 "contents": []
-              },
-              {
-                "type": "text",
-                "text": "版型與文字皆可隨時調整，靈活貼合各種分享情境，還可以加按鈕",
-                "size": "xxs",
-                "color": "#CBD5E1",
-                "wrap": true,
-                "flex": 1
               }
             ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "type": "box",
+    "layout": "vertical",
+    "alignItems": "center",
+    "spacing": "sm",
+    "paddingTop": "4px",
+    "paddingBottom": "20px",
+    "paddingStart": "20px",
+    "paddingEnd": "20px",
+    "contents": [
+      {
+        "type": "box",
+        "layout": "vertical",
+        "backgroundColor": "#F5D56B",
+        "borderWidth": "2px",
+        "borderColor": "#734A26",
+        "cornerRadius": "50px",
+        "paddingTop": "7px",
+        "paddingBottom": "7px",
+        "paddingStart": "18px",
+        "paddingEnd": "18px",
+        "action": {
+          "type": "message",
+          "label": "誇獎安迪",
+          "text": "183的安迪真的太棒了 👏✨"
+        },
+        "contents": [
+          {
+            "type": "text",
+            "text": "👏 傳給你要獎勵的人",
+            "size": "xs",
+            "weight": "bold",
+            "color": "#734A26",
+            "align": "center",
+            "action": {
+              "type": "uri",
+              "label": "action",
+              "uri": "https://line.me/R/share?text=我要回去親爆安迪"
+            }
           }
         ]
       }
