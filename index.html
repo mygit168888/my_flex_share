@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE 卡片分享器</title>
+  <!-- 引入 LINE 官方 LIFF SDK -->
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f5f6f8;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 30px 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      max-width: 340px;
+      width: 100%;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #06C755;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #cccccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3 id="title">正在連線至 LINE...</h3>
+    <p id="desc" style="font-size: 14px; color: #666;">請稍候，正在準備您的專屬卡片</p>
+    <button id="shareBtn" style="display: none;">選擇好友或群組傳送</button>
+  </div>
+
+  <script>
+    // =========================================================
+    // 【設定區 1】貼上你的 LIFF ID（例如 '2001234567-AbCdEfGh'）
+    // =========================================================
+    const MY_LIFF_ID = '2013140490-xuJkGFIE';
+
+    // =========================================================
+    // 【設定區 2】貼上手機推播通知會顯示的預覽文字
+    // =========================================================
+    const ALT_TEXT = '分享一則資訊卡片給你';
+
+    // =========================================================
+    // 【設定區 3】貼上從 Flex Message Simulator 複製出來的 JSON
+    // =========================================================
+    const flexContents = 
+    
+
+
+      
+    
+    {
+      "type": "bubble",
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "Brown Cafe 測試卡片",
+            "weight": "bold",
+            "size": "lg"
+          },
+          {
+            "type": "text",
+            "text": "這是透過個人 LINE 帳號直接分享出去的互動卡片！",
+            "wrap": true,
+            "margin": "md",
+            "size": "sm",
+            "color": "#666666"
+          }
+        ]
+      }
+    };
+
+
+
+
+
+
+    
+    // =========================================================
+    // 以下為系統執行邏輯，無需修改
+    // =========================================================
+    async function initLiff() {
+      try {
+        await liff.init({ liffId: MY_LIFF_ID });
+
+        if (!liff.isLoggedIn()) {
+          liff.login();
+          return;
+        }
+
+        document.getElementById('title').innerText = '卡片已準備就緒';
+        document.getElementById('desc').innerText = '點擊下方按鈕，即可挑選最多 10 個好友或群組一次傳送';
+        
+        const btn = document.getElementById('shareBtn');
+        btn.style.display = 'block';
+        btn.onclick = sendFlex;
+      } catch (err) {
+        document.getElementById('title').innerText = '載入失敗';
+        document.getElementById('desc').innerText = '錯誤訊息：' + err.message;
+      }
+    }
+
+    async function sendFlex() {
+      if (!liff.isApiAvailable('shareTargetPicker')) {
+        alert('無法開啟分享視窗，請確認您是在手機版 LINE App 內部開啟此連結，且已在後台開啟 Share target picker 權限。');
+        return;
+      }
+
+      try {
+        const result = await liff.shareTargetPicker([
+          {
+            type: 'flex',
+            altText: ALT_TEXT,
+            contents: flexContents
+          }
+        ]);
+
+        if (result) {
+          alert('已成功傳送給所選對象！');
+          liff.closeWindow(); // 傳送完自動關閉網頁視窗
+        }
+      } catch (err) {
+        alert('傳送發生錯誤：' + err.message);
+      }
+    }
+
+    initLiff();
+  </script>
+</body>
+</html>
